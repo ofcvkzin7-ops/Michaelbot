@@ -1,146 +1,141 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOT‑MICHAEL WEB</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#121212;color:white;padding:25px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Michaelofc — packs grátis de funk, mandelão e montagem para produtores.ေး">
+  <title>MICHAELOFC | Packs Grátis</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
-#botaoChat{
-  position: fixed;
-  bottom:20px;
-  right:20px;
-  width:70px;
-  height:70px;
-  border-radius:50%;
-  border:none;
-  background:#c41e3a;
-  color:white;
-  font-size:28px;
-  font-weight:bold;
-  cursor:pointer;
-  z-index:999;
-  box-shadow: 0 0 15px #c41e3a77;
-}
+    body {
+      min-height: 100vh;
+      background: #121212;
+      color: #fff;
+    }
 
-#caixaChat{
-  display:none;
-  position: fixed;
-  bottom:100px;
-  right:20px;
-  width:350px;
-  max-width:93vw;
-  background:#1e1e1e;
-  border-radius:18px;
-  overflow:hidden;
-  z-index:998;
-}
-#cabecalho{
-  padding:14px;
-  background:#c41e3a;
-  color:white;
-  font-weight:bold;
-  text-align:center;
-  font-size:17px;
-}
-#mensagens{
-  height:270px;
-  padding:13px;
-  overflow-y:auto;
-}
-.eu{text-align:right;margin:8px 0}
-.michael{text-align:left;margin:8px 0}
-span{display:inline-block;padding:10px 14px;border-radius:20px;max-width:78%}
-.eu span{background:#c41e3a;color:white}
-.michael span{background:#333}
-#areaEnvio{
-  display:flex;
-  padding:12px;
-}
-input{
-  flex-grow:1;
-  padding:11px;
-  border:none;
-  border-radius:22px;
-  margin-right:7px;
-  outline:none;
-}
-button#enviarMsg{
-  padding:11px 18px;
-  border:none;
-  border-radius:22px;
-  background:#c41e3a;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-.botaoWhatsapp{
-  display:block;
-  text-align:center;
-  margin:10px;
-  padding:10px;
-  border-radius:22px;
-  background:#25D366;
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-}
-</style>
+    header {
+      border-bottom: 1px solid #292929;
+      background: #171717;
+    }
+
+    nav {
+      width: min(100% - 40px, 1000px);
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: #c41e3a;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .menu a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .menu a:hover,
+    .menu a:focus-visible {
+      color: #25d366;
+    }
+
+    .hero {
+      width: min(100% - 40px, 1000px);
+      margin: 0 auto;
+      padding: 100px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin-bottom: 18px;
+      color: #ffcc00;
+      font-size: clamp(2rem, 6vw, 4rem);
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      color: #ddd;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 28px;
+      background: #25d366;
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cta:hover,
+    .cta:focus-visible {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      padding: 24px 20px;
+      border-top: 1px solid #292929;
+      color: #999;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 520px) {
+      nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+      }
+    }
+  </style>
 </head>
 <body>
-<h1>BOT‑MICHAEL WEB + API MICHAELOFC 🔥</h1>
-<p>Seu chatbot oficial conectado na sua própria API!</p>
+  <header>
+    <nav aria-label="Navegação principal">
+      <a class="logo" href="index.html">MICHAELOFC</a>
+      <ul class="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="packs.html">Packs</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<button id="botaoChat" onclick="abrirFecharChat()">💬</button>
-<div id="caixaChat">
-  <div id="cabecalho">🤖 BOT‑MICHAEL WEB</div>
-  <div id="mensagens"></div>
-  <a class="botaoWhatsapp" href="https://wa.me/5565981304353?text=OI%2C%20ESTOU%20VINDO%20PELO%20SITE%20BOT‑MICHAEL%20WEB" target="_blank">💬 FALAR NO WHATSAPP</a>
-  <div id="areaEnvio">
-    <input id="textoUsuario" placeholder="Escreva sua mensagem...">
-    <button id="enviarMsg" onclick="mandarMensagem()">➡️</button>
-  </div>
-</div>
+  <main>
+    <section class="hero">
+      <h1>Packs grátis para seu som</h1>
+      <p>Encontre kicks, caixas, hi-hats, efeitos e sons para deixar suas produções de funk ainda mais pesadas.</p>
+      <a class="cta" href="packs.html">Ver packs disponíveis</a>
+    </section>
+  </main>
 
-<script>
-const URL_API = "COLOQUE_SUA_URL_AQUI/api/michaelofc/chat";
-
-function abrirFecharChat(){
-  const chat = document.getElementById("caixaChat");
-  chat.style.display = chat.style.display === "block" ? "none" : "block";
-}
-
-async function mandarMensagem(){
-  let txtUsuario = document.getElementById("textoUsuario").value.trim();
-  if(txtUsuario === "") return;
-  adicionarMsg("você", txtUsuario);
-  document.getElementById("textoUsuario").value = "";
-
-  try{
-    const respostaApi = await fetch(URL_API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({texto: txtUsuario})
-    });
-    const dado = await respostaApi.json();
-    adicionarMsg("michael", dado.resposta);
-  }
-  catch(erro){
-    adicionarMsg("michael", "✅ Mensagem recebida! Clica no botão verde para mandar sua mensagem completa no WhatsApp!");
-  }
-}
-
-function adicionarMsg(tipo, mensagem){
-  let div = document.createElement("div");
-  div.className = tipo;
-  div.innerHTML = `<span>${mensagem}</span>`;
-  document.getElementById("mensagens").appendChild(div);
-  document.getElementById("mensagens").scrollTop = document.getElementById("mensagens").scrollHeight;
-}
-</script>
+  <footer>
+    © MICHAELOFC — Packs grátis para produtores.
+  </footer>
 </body>
 </html>
