@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOT‑MICHAEL WEB</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#121212;color:white;padding:25px}
+
+#botaoChat{
+  position: fixed;
+  bottom:20px;
+  right:20px;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:none;
+  background:#c41e3a;
+  color:white;
+  font-size:28px;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:999;
+  box-shadow: 0 0 15px #c41e3a77;
+}
+
+#caixaChat{
+  display:none;
+  position: fixed;
+  bottom:100px;
+  right:20px;
+  width:350px;
+  max-width:93vw;
+  background:#1e1e1e;
+  border-radius:18px;
+  overflow:hidden;
+  z-index:998;
+}
+#cabecalho{
+  padding:14px;
+  background:#c41e3a;
+  color:white;
+  font-weight:bold;
+  text-align:center;
+  font-size:17px;
+}
+#mensagens{
+  height:270px;
+  padding:13px;
+  overflow-y:auto;
+}
+.eu{text-align:right;margin:8px 0}
+.michael{text-align:left;margin:8px 0}
+span{display:inline-block;padding:10px 14px;border-radius:20px;max-width:78%}
+.eu span{background:#c41e3a;color:white}
+.michael span{background:#333}
+#areaEnvio{
+  display:flex;
+  padding:12px;
+}
+input{
+  flex-grow:1;
+  padding:11px;
+  border:none;
+  border-radius:22px;
+  margin-right:7px;
+  outline:none;
+}
+button#enviarMsg{
+  padding:11px 18px;
+  border:none;
+  border-radius:22px;
+  background:#c41e3a;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.botaoWhatsapp{
+  display:block;
+  text-align:center;
+  margin:10px;
+  padding:10px;
+  border-radius:22px;
+  background:#25D366;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+<h1>BOT‑MICHAEL WEB + API MICHAELOFC 🔥</h1>
+<p>Seu chatbot oficial conectado na sua própria API!</p>
+
+<button id="botaoChat" onclick="abrirFecharChat()">💬</button>
+<div id="caixaChat">
+  <div id="cabecalho">🤖 BOT‑MICHAEL WEB</div>
+  <div id="mensagens"></div>
+  <a class="botaoWhatsapp" href="https://wa.me/5565981304353?text=OI%2C%20ESTOU%20VINDO%20PELO%20SITE%20BOT‑MICHAEL%20WEB" target="_blank">💬 FALAR NO WHATSAPP</a>
+  <div id="areaEnvio">
+    <input id="textoUsuario" placeholder="Escreva sua mensagem...">
+    <button id="enviarMsg" onclick="mandarMensagem()">➡️</button>
+  </div>
+</div>
+
+<script>
+const URL_API = "COLOQUE_SUA_URL_AQUI/api/michaelofc/chat";
+
+function abrirFecharChat(){
+  const chat = document.getElementById("caixaChat");
+  chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+
+async function mandarMensagem(){
+  let txtUsuario = document.getElementById("textoUsuario").value.trim();
+  if(txtUsuario === "") return;
+  adicionarMsg("você", txtUsuario);
+  document.getElementById("textoUsuario").value = "";
+
+  try{
+    const respostaApi = await fetch(URL_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({texto: txtUsuario})
+    });
+    const dado = await respostaApi.json();
+    adicionarMsg("michael", dado.resposta);
+  }
+  catch(erro){
+    adicionarMsg("michael", "✅ Mensagem recebida! Clica no botão verde para mandar sua mensagem completa no WhatsApp!");
+  }
+}
+
+function adicionarMsg(tipo, mensagem){
+  let div = document.createElement("div");
+  div.className = tipo;
+  div.innerHTML = `<span>${mensagem}</span>`;
+  document.getElementById("mensagens").appendChild(div);
+  document.getElementById("mensagens").scrollTop = document.getElementById("mensagens").scrollHeight;
+}
+</script>
+</body>
+</html>
